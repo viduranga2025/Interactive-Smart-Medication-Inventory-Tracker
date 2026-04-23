@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack Pro - Intelligent Health</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="med-header">
+            <div class="user-info">
+                <h1>MediTrack <span>PRO</span></h1>
+                <p id="todayDate">Thursday, April 23</p>
+            </div>
+            <div class="bell-icon">
+                <i class="fa-solid fa-bell"></i>
+                <span class="badge" id="alertCount">0</span>
+            </div>
+        </header>
+
+        <main class="content">
+            <div id="homeView" class="view">
+                <div class="analytics-card">
+                    <div class="card-header-flex">
+                        <h3><i class="fa-solid fa-chart-line"></i> Adherence Rate</h3>
+                        <span class="streak-tag"><i class="fa-solid fa-fire"></i> <span id="streakVal">5</span> Day Streak</span>
+                    </div>
+                    <div class="mini-graph">
+                        <div class="bar" style="height: 60%"></div>
+                        <div class="bar" style="height: 85%"></div>
+                        <div class="bar" style="height: 40%"></div>
+                        <div class="bar" style="height: 95%"></div>
+                        <div class="bar" style="height: 70%"></div>
+                        <div class="bar" style="height: 10%" id="todayBar"></div>
+                    </div>
+                </div>
+
+                <div id="interactionWarning" class="warning-box hidden">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div><strong>Interaction Alert!</strong><p id="warningMsg"></p></div>
+                </div>
+
+                <section class="schedule-section">
+                    <h3>Today's Schedule</h3>
+                    <div id="scheduleContainer"></div>
+                </section>
+            </div>
+
+            <div id="inventoryView" class="view hidden">
+                <section class="inventory-section">
+                    <h3>Medicine Cabinet</h3>
+                    <p class="hint-text">Tap a card to refill stock (+10)</p>
+                    <div class="inventory-grid" id="inventoryGrid"></div>
+                </section>
+            </div>
+
+            <div id="mapView" class="view hidden">
+                <h3>Pharmacy Locator</h3>
+                <div class="pharmacy-finder">
+                    <button onclick="findNearestPharmacy()" class="find-btn" id="findBtn">
+                        <i class="fa-solid fa-map-pin"></i> Find Refill Near Me
+                    </button>
+                    <div id="pharmacyResult" class="pharmacy-card hidden">
+                        <div class="ph-info">
+                            <strong>HealthCare Pharmacy - Matara</strong>
+                            <p>0.8km away • Open until 10 PM</p>
+                        </div>
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="toast" class="toast hidden"></div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-view="homeView"><i class="fa-solid fa-house-medical"></i></div>
+            <div class="nav-item" data-view="inventoryView"><i class="fa-solid fa-capsules"></i></div>
+            <div class="nav-item add-btn" id="mainAddBtn"><i class="fa-solid fa-plus"></i></div>
+            <div class="nav-item" data-view="mapView"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="nav-item"><i class="fa-solid fa-gear"></i></div>
+        </nav>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
